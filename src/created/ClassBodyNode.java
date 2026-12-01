@@ -145,13 +145,18 @@ public class ClassBodyNode implements JotlinTree {
     public String convertToJava() {
         StringBuilder result = new StringBuilder();
         for (InstVarNode instVar : instVars) {
-            result.append(instVar.convertToJava()).append("\n");
+            // result.append(instVar.convertToJava()).append("\n");
+            result.append(instVar.convertToJava());
         }
         for (ConstNode constant : constants) {
-            result.append(constant.convertToJava()).append("\n");
+            // result.append(constant.convertToJava()).append("\n");
+            result.append(constant.convertToJava());
+
         }
         for (FuncDefNode function : functions) {
             result.append(function.convertToJava()).append("\n");
+            // result.append(function.convertToJava());
+
         }
         return result.toString();
     }

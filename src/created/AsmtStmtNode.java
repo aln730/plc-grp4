@@ -121,10 +121,10 @@ public class AsmtStmtNode implements JotlinTree {
     @Override
     public String convertToJava() {
         if (expr != null) {
-            return id.convertToJava() + " = " + expr.convertToJava() + ";";
+            return tabs.convertToJava() + id.convertToJava() + " = " + expr.convertToJava() ;
         }
         String args = (params == null) ? "" : params.convertToJava();
-        return id.convertToJava() + " = new " + className.convertToJava() + "(" + args + ");";
+        return tabs.convertToJava() + id.convertToJava() + " = new " + className.convertToJava() + "(" + args + ")";
     }
 
     @Override

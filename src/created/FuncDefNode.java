@@ -99,19 +99,21 @@ public class FuncDefNode implements JotlinTree{
     @Override
     public String convertToJava() {
         StringBuilder result = new StringBuilder();
+        result.append("\t");
         String modifier = node.convertToJava();
         if (modifier != null && !modifier.isEmpty()) {
-            result.append(modifier).append(" ");
+            result.append(modifier + " ");
         }
         String staticModifier = stat.convertToJava();
         if (staticModifier != null && !staticModifier.isEmpty()) {
-            result.append(staticModifier).append(" ");
+            result.append(staticModifier + " ");
         }
-        result.append(rtrn.convertToJava()).append(" ").append((id != null ?  id.getToken():"")).append("(");
+        result.append(rtrn.convertToJava() + " ").append((id != null ?  id.getToken():"")).append("(");
         result.append(params.convertToJava());
         result.append(") {\n");
         result.append(body.convertToJava());
-        result.append("\n}");
+        // result.append("\n");
+        result.append("\t}");
         return result.toString();
     }
 

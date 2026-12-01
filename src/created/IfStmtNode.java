@@ -41,7 +41,7 @@ public class IfStmtNode implements JotlinTree {
         expect(tokens, TokenType.LineEnd, "end of line");
         skipNewlines(tokens);
 
-        BodyNode body = BodyNode.parse(tokens, depth + 1);
+        BodyNode body = BodyNode.parse(tokens, depth+1);
 
         ArrayList<OrIfNode> orIfs = new ArrayList<>();
         while (nextLineStartsWith(tokens, depth, "OrIf")) {
@@ -120,8 +120,8 @@ public class IfStmtNode implements JotlinTree {
     @Override
     public String convertToJava() {
         StringBuilder sb = new StringBuilder();
-        sb.append("if (").append(condition.convertToJava()).append(") ");
-        sb.append(body.convertToJava()).append("\n");
+        sb.append("\t".repeat(depth)).append("if (").append(condition.convertToJava()).append(") ");
+        sb.append("{").append(body.convertToJava()).append("\t".repeat(depth)).append("}\n");
         for (OrIfNode o : orIfs) {
             sb.append(o.convertToJava());
         }

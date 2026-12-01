@@ -60,7 +60,7 @@ public class WhileNode implements JotlinTree{
 
     @Override
     public String convertToJava() {
-    return "while (" + expr.convertToJava() + ") " + body.convertToJava();
+    return tabs.convertToJava() +"while (" + expr.convertToJava() + ") {" + body.convertToJava() + tabs.convertToJava() + "}\n";
     }
 
     @Override
