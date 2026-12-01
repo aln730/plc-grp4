@@ -51,7 +51,7 @@ public class TabNode implements JotlinTree {
 
     @Override
     public String convertToJava() {
-        return "    ".repeat(count);
+        return "\t".repeat(count);
     }
 
     @Override

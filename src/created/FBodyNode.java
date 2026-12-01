@@ -145,12 +145,22 @@ public class FBodyNode implements JotlinTree {
     public String convertToJava() {
         String java = "";
         for (int i = 0; i < varDecNodes.size(); i++) {
+            if(tabs != null) {
+                java += tabs.convertToJava();
+            }
             java += varDecNodes.get(i).convertToJava();
         }
         for (int i = 0; i < bodyStmtNodes.size(); i++) {
+            if(tabs != null) {
+                java += tabs.convertToJava();
+            }
             java += bodyStmtNodes.get(i).convertToJava();
         }
         if (returnVal != null) {
+            if(tabs != null) {
+                java += tabs.convertToJava();
+            }
+            // java += "\t";
             java += returnVal.convertToJava();
         }
         if (newLines != null) {

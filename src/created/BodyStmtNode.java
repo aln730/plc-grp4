@@ -23,6 +23,7 @@ public class BodyStmtNode implements JotlinTree {
         if (i >= tokens.size()) {
             throw new IllegalArgumentException("Expected a body statement");
         }
+        
         JotlinToken first = tokens.get(i);
 
         if (first.getTokenType() == TokenType.Keyword && first.getToken().equals("If")) {
@@ -61,7 +62,16 @@ public class BodyStmtNode implements JotlinTree {
 
     @Override
     public String convertToJava() {
-        return statement.convertToJava();
+        String out = "";
+        if (tabs != null) {
+            out += tabs.convertToJava();
+        }
+        out += statement.convertToJava() ;
+        if (newLines != null) {
+            out += ";\n";
+            // out += newLines.convertToJava();
+        }
+        return out;    
     }
 
     @Override

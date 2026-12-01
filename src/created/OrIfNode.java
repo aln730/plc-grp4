@@ -62,7 +62,7 @@ public class OrIfNode implements JotlinTree {
 
     @Override
     public String convertToJava() {
-        return "else if (" + expr.convertToJava() + ") " + body.convertToJava() + "\n";
+        return "\t".repeat(depth) + "else if (" + expr.convertToJava() + ") {" + body.convertToJava()+ "\t".repeat(depth) + "}\n";
     }
 
     @Override

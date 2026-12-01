@@ -48,18 +48,20 @@ public class ConstNode implements JotlinTree{
      @Override
     public String convertToJava() {
         StringBuilder result = new StringBuilder();
+        result.append("\t");
         result.append(node.convertToJava()).append(" ");
-        String modifier = node.convertToJava();
-        if (modifier.isEmpty()) {
-            result.setLength(0);
-        }
+        // String modifier = node.convertToJava();
+        // if (modifier.isEmpty()) {
+        //     result.setLength(0);
+        // }
         result.append("static final ");
         result.append(keyword.convertToJava());
         result.append("(");
         result.append(params.convertToJava());
-        result.append(") {\n");
+        result.append(") {");
         result.append(body.convertToJava());
-        result.append("\n}");
+        result.append("\t}");
+        result.append(newLine.convertToJava());
         return result.toString();
     }
 
@@ -67,7 +69,7 @@ public class ConstNode implements JotlinTree{
     public String convertToJotlin() {
         StringBuilder result = new StringBuilder();
         result.append("\t");
-        result.append(node.convertToJotlin()).append(" ");
+        result.append(node.convertToJotlin() + " ");
         result.append(keyword.convertToJotlin());
         result.append(params.convertToJotlin());
         result.append(newLine.convertToJotlin());

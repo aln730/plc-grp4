@@ -6,6 +6,7 @@ public class BodyNode implements JotlinTree {
     private final ArrayList<BodyStmtNode> statements;
     private final ReturnNode returnNode;
     private final TabNode tabs;
+    private static int depth;
 
     private BodyNode(ArrayList<BodyStmtNode> statements, ReturnNode returnNode, TabNode tabs) {
         this.statements = statements;
@@ -19,6 +20,7 @@ public class BodyNode implements JotlinTree {
 
     public static BodyNode parse(ArrayList<JotlinToken> tokens, int minDepth) {
         ArrayList<BodyStmtNode> statements = new ArrayList<>();
+        depth = minDepth;
         skipBlankLines(tokens);
         while (skipTabs(tokens) >= minDepth && nextIsBodyStmt(tokens)) {
             statements.add(BodyStmtNode.parse(tokens));
@@ -83,18 +85,23 @@ public class BodyNode implements JotlinTree {
     @Override
     public String convertToJava() {
         StringBuilder result = new StringBuilder();
-        result.append("{\n");
+        result.append("\n");
         for (BodyStmtNode statement : statements) {
-            result.append("    ")
-                  .append(statement.convertToJava())
-                  .append("\n");
+            // result.append("\t");
+            result.append(statement.convertToJava());
+            // result.append("    ")
+            //       .append(statement.convertToJava());
+                //   .append("\n");
         }
         if (returnNode != null) {
-            result.append("    ")
-                  .append(returnNode.convertToJava())
-                  .append("\n");
+            result.append("\t".repeat(depth));
+            result.append(returnNode.convertToJava());
         }
-        result.append("}");
+        // if(tabs != null) {
+        //         result.append(tabs.convertToJava());
+        // }
+        // result.append("\t".repeat(depth));
+        //  result.append("}");
         return result.toString();
     }
 
@@ -102,9 +109,11 @@ public class BodyNode implements JotlinTree {
     public String convertToJotlin() {
         StringBuilder result = new StringBuilder();
         for (BodyStmtNode statement : statements) {
+            result.append("\t".repeat(depth));
             result.append(statement.convertToJotlin());
         }
         if (returnNode != null) {
+            result.append("\t".repeat(depth));
             if(tabs != null) {
                 result.append(tabs.convertToJotlin());
             }

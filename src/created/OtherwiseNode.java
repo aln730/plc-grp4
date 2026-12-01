@@ -50,7 +50,7 @@ public class OtherwiseNode implements JotlinTree {
 
     @Override
     public String convertToJava() {
-        return "else " + body.convertToJava() + "\n";
+        return "\t".repeat(depth) + "else {" + body.convertToJava() + "\t".repeat(depth) + "}\n";
     }
 
     @Override
