@@ -23,7 +23,7 @@ public class JotlinParser {
             System.out.println(path);
             try {
                 JotlinTree tree = parse(JotlinTokenizer.tokenize(path));
-                System.out.println(tree.convertToJava());
+                System.out.println(tree.convertToJotlin());
                 System.out.println("PASS");
             } catch (Exception e) {
                 System.out.println("FAIL: " + e);
