@@ -1,0 +1,32 @@
+#This will fail to properly test student
+#It tries to access closed Person privateId
+
+Module TestStudent Subclass Object
+
+	Open Class testStudent
+		Student s
+		Student s2
+		List s2grades
+		
+		s = Create Student["Jott", 30, 123]
+		::Printer.display[s.name]
+		::Printer.display[::s.getName[]]
+		::Printer.display[s.privateId]
+		
+		s2 = Create Student[]
+		::Printer.display[s2.name]
+		::Printer.display[::s2.getName[]]
+		
+		s2grades = ::s2.getGrades[]
+		::Printer.display[::s2grades.pop[]]
+		
+		::s2.addGrade[99.5]
+		s2grades = ::s2.getGrades[]
+		::Printer.display[::s2grades.pop[]]
+		
+		::s2.setName["ProfJott"]
+		::s2.setAge[50]
+		::s2.setId[123]
+		
+		::Printer.display[s2.name]
+		::Printer.display[::s2.getName[]]

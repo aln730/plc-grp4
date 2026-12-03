@@ -1,0 +1,27 @@
+#This class will properly subclass Person
+#This will not pass phase4 assuming Person.jott
+#This has an overridden function
+#is included in the running of the compiler
+#It accesses a private item in a parent class
+
+Module Student2 Subclass Person
+
+	Closed List grades
+	
+	#Note: We cannot set privateId directly because it is private
+	Open Student2 -> n:String, a:Integer
+		Self.grades = Create List[]
+		Self.name = n
+		Self.age = a
+		
+	Open addGrade -> g:Double
+		::grades.add[g]
+		
+	Open getGrades <- List
+		<- grades
+
+	Open comparePerson -> p:Person
+		If[p.age == Self.age]
+			::Printer.display["AgeIsTheSAme"]
+		If[p.privateId == Self.privateId]
+			::Printer.display["IdIsTheSame"]

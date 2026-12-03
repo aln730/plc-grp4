@@ -1,0 +1,38 @@
+#This will fail to properly test student
+#Student is not inlcuded and therefore cannot be used
+#Even if it was added to the run
+
+Module TestStudent Subclass Object
+
+	Open Class testStudent
+		Student s
+		Student s2
+		List s2grades
+		
+		s = Create Student["Jott", 30, 123]
+		::Printer.display[s.name]
+		::Printer.display[::s.getName[]]
+		::Printer.display[::s.getAge[]]
+		::Printer.display[::s.getId[]]
+		
+		s2 = Create Student[]
+		::Printer.display[s2.name]
+		::Printer.display[::s2.getName[]]
+		::Printer.display[::s2.getAge[]]
+		::Printer.display[::s2.getId[]]
+		
+		s2grades = ::s2.getGrades[]
+		::Printer.display[::s2grades.pop[]]
+		
+		::s2.addGrade[99.5]
+		s2grades = ::s2.getGrades[]
+		::Printer.display[::s2grades.pop[]]
+		
+		::s2.setName["ProfJott"]
+		::s2.setAge[50]
+		::s2.setId[123]
+		
+		::Printer.display[s2.name]
+		::Printer.display[::s2.getName[]]
+		::Printer.display[::s2.getAge[]]
+		::Printer.display[::s2.getId[]]

@@ -1,0 +1,48 @@
+#This is a basic person class
+#Should pass all phases
+#Its goal is to test other classes
+
+Module Person Subclass Object
+
+	Open String name
+	Shared Integer age
+	Closed Integer privateId
+	
+	Open Person -> n:String, a:Integer, p:Integer
+		Self.name = n
+		Self.age = a
+		Self.privateId = p
+		
+	Open Person -> n:String, p:Integer
+		Self.name = n
+		Self.age = 0
+		Self.privateId = p
+		
+	Open Person
+		Self.name = "Unknown"
+		Self.age = 0
+		Self.privateId = -1
+		
+	Open getName <- String
+		<- Self.name
+		
+	Private getId <- Integer
+		<- Self.privateId
+
+	Shared getAge <- Integer
+		<- Self.age
+		
+	Open setName -> s:String
+		Self.name = n
+		
+	Open setAge -> a:Integer
+		Self.age = a
+		
+	Open setId -> i:Integer
+		Self.privateId = i
+
+	Open comparePerson -> p:Person
+		If[p.age == Self.age]
+			::Printer.display["AgeIsTheSAme"]
+		If[p.privateId == Self.privateId]
+			::Printer.display["IdIsTheSame"]

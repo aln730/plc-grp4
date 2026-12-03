@@ -1,0 +1,33 @@
+#This class will properly subclass Person
+#This will pass all phases assuming Person.jott
+#This has an overridden function
+#is included in the running of the compiler
+
+Module Student Subclass Person
+
+	Closed List grades
+	
+	Open Student -> n:String, a:Integer
+		Self.grades = Create List[]
+		Self.name = n
+		Self.age = a
+		
+	Open addGrade -> g:Double
+		::grades.add[g]
+		
+	Open getGrades <- List
+		<- grades
+
+	Open comparePerson -> p:Person
+		If[p.age == Self.age]
+			::Printer.display["AgeIsTheSAme"]
+	
+	Open compareStudent -> s:Student
+		Double g1
+		Double g2
+		List otherGrades
+		g1=::grades.first[]
+		otherGrades = s.grades
+		
+		If[g1 == ::otherGrades.first[]]
+			::Printer.display["Equal"]

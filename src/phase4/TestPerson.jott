@@ -1,0 +1,25 @@
+#this will properly test person
+#assumes Person was include in the run
+
+Include Person
+
+Module TestPerson Subclass Object
+
+	Open Class testPerson
+		Person p
+		Person p2
+		
+		p = Create Person["Jott", 30, 123]
+		::Printer.display[p.name]
+		::Printer.display[::p.getName[]]
+		
+		p2 = Create Person[]
+		::Printer.display[p2.name]
+		::Printer.display[::p2.getName[]]
+		
+		::p2.setName["ProfJott"]
+		::p2.setAge[50]
+		::p2.setId[123]
+		
+		::Printer.display[p2.name]
+		::Printer.display[::p2.getName[]]
