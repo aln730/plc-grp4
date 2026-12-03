@@ -54,10 +54,14 @@ public class OrIfNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        return depth >= 1
-                && expr.validate()
-                && "Boolean".equals(expr.getReturnType())
-                && body.validate();
+        if (!expr.validate() || depth <= 0 || body == null
+            || !"Boolean".equals(expr.getReturnType())) return false;
+        SymbolTable.pushScope();
+        try {
+            return body.validate();
+        } finally {
+            SymbolTable.popScope();
+        }
     }
 
     @Override

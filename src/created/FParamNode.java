@@ -41,7 +41,11 @@ public class FParamNode implements JotlinTree{
 
     @Override
     public boolean validate() throws Exception {
-        return id.validate() && keyword.validate();
+        if( id.validate() && keyword.validate()){
+            SymbolTable.declare(id.getId(),keyword.getValue());
+            return true;
+        }
+        return false;
     }
 
     @Override

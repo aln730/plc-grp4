@@ -69,9 +69,11 @@ public class AsmtStmtNode implements JotlinTree {
         String varType = id.getType();
 
         if (expr != null) {
-            return expr.validate() && varType.equals(expr.getReturnType());
+            boolean val = expr.validate() && varType.equals(expr.getReturnType());
+            SymbolTable.setValue(id.getMemberName(),expr.evaluateValue());
+            return val;
         }
-        if (params != null && !params.validate()) {
+        if (params != null && !params.validate() || className != null && !className.validate()) {
             return false;
         }
         return varType.equals(className.getValue());

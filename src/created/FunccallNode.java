@@ -82,7 +82,7 @@ public class FunccallNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        if (!params.validate()) return false;
+        if (!params.validate() || !name.validate()) return false;
 
         String functionName = name.evaluateValue();
         if (functionName == null) functionName = name.getMemberName();
