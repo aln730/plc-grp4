@@ -1,5 +1,7 @@
 package created;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import provided.*;
 
@@ -62,9 +64,18 @@ public class IncludeNode implements JotlinTree {
     public String convertToJava() {
         String fileName = SymbolTable.getFilePath(id != null? id.getToken():null);
         if(fileName != null) {
-            String[] parts = fileName.split("/");
-            fileName = parts[parts.length - 1];
-            fileName = fileName.replace(".jott", "");
+            Path currentFile = Paths.get(SymbolTable.filePath);
+            Path importedFile = Paths.get(fileName);
+
+            boolean sameDirectory = currentFile.getParent().equals(importedFile.getParent());
+            if (sameDirectory) {
+                return "";
+            }
+            else {
+                String[] parts = fileName.split("/");
+                fileName = parts[parts.length - 1];
+                fileName = fileName.replace(".jott", ";");
+            }
         }
         else {
             fileName = "";
