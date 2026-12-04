@@ -26,14 +26,14 @@ Module Person Subclass Object
 	Open getName <- String
 		<- Self.name
 		
-	Private getId <- Integer
+	Closed getId <- Integer
 		<- Self.privateId
 
 	Shared getAge <- Integer
 		<- Self.age
 		
 	Open setName -> s:String
-		Self.name = n
+		Self.name = s
 		
 	Open setAge -> a:Integer
 		Self.age = a
