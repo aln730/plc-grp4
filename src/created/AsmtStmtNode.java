@@ -102,21 +102,20 @@ public class AsmtStmtNode implements JotlinTree {
         if (created.equals("List")) {
             return given.isEmpty();
         }
-        if (!created.equals(SymbolTable.getCurrClass())) {
-            return true;
-        }
-        ArrayList<ArrayList<String>> constructors = SymbolTable.getConstructors();
-        if (constructors.isEmpty()) {
-            return given.isEmpty();
-        }
-        if(SymbolTable.pass == 2) {
+        if(SymbolTable.pass == 2 ) {
+            if(!SymbolTable.isKnownClass(created)) {return false;}
+            ArrayList<ArrayList<String>> constructors = SymbolTable.getConstructors(created);
+            if (constructors.isEmpty()) {
+                return given.isEmpty();
+            }
             for (ArrayList<String> c : constructors) {
                 if (sameTypes(c, given)) {
                     return true;
-                }
+                 }
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     @Override
