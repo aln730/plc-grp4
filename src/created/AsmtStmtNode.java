@@ -70,8 +70,9 @@ public class AsmtStmtNode implements JotlinTree {
             if (expr != null) {
                 String exprType = expr.getReturnType();
                 return varType == null || varType.equals(exprType)
-                        || SymbolTable.canDeferTypeMismatch(varType, exprType);
+                        || (SymbolTable.canDeferTypeMismatch(varType, exprType) && SymbolTable.pass == 2);
             }
+            
             String created = className.getValue();
             if (varType != null && !varType.equals(created) || !SymbolTable.isKnownClass(varType)) {
                 return false;   // a class we know about is assigned a different class
@@ -108,9 +109,11 @@ public class AsmtStmtNode implements JotlinTree {
         if (constructors.isEmpty()) {
             return given.isEmpty();
         }
-        for (ArrayList<String> c : constructors) {
-            if (sameTypes(c, given)) {
-                return true;
+        if(SymbolTable.pass == 2) {
+            for (ArrayList<String> c : constructors) {
+                if (sameTypes(c, given)) {
+                    return true;
+                }
             }
         }
         return false;

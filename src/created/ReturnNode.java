@@ -39,10 +39,11 @@ public class ReturnNode implements JotlinTree {
         }
         String declared = SymbolTable.getCurrReturn();
         String actual = expr.getReturnType();
+        if(SymbolTable.pass == 2) {
+            if (!SymbolTable.canDeferTypeMismatch(declared, actual)) {return false;}
+        }
 
-        return declared != null &&
-                (declared.equals(actual) ||
-                SymbolTable.canDeferTypeMismatch(declared, actual));
+        return declared != null && declared.equals(actual);
     }
 
     @Override

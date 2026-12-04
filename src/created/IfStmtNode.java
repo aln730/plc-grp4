@@ -97,8 +97,7 @@ public class IfStmtNode implements JotlinTree {
 
         String conditionType = condition.getReturnType();
 
-        if (!"Boolean".equals(conditionType)
-                && !SymbolTable.isIncludedClass(conditionType)) {
+        if (!"Boolean".equals(conditionType)) {
             return false;
         }
         SymbolTable.pushScope();

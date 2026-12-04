@@ -47,7 +47,7 @@ public class VarDecNode implements JotlinTree {
             if (!type.validate() || !id.validate() || !tabs.validate() || !newLine.validate()) {
                 return false;
             }
-            SymbolTable.declare(id.getId(), type.getValue());
+            SymbolTable.declare(id.getId(), type.getValue(),null);
             return true;        
         }
     }

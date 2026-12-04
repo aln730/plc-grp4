@@ -35,6 +35,10 @@ public class ClassNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
+        String className = classDef.getClassName();
+        if(className == null) {return false;}
+        SymbolTable.setCurrClass(className);
+
         for (IncludeNode include : includes) {
             if (include == null || !include.validate()) {
                 return false;
@@ -42,15 +46,7 @@ public class ClassNode implements JotlinTree {
         }
         boolean valid = classDef != null && classDef.validate();
         if(valid) {
-            for(String func:SymbolTable.funcsForDelete) {
-                SymbolTable.removeFunction(func);
-            }
-            for(String cons:SymbolTable.constsForDelete) {
-                SymbolTable.removeConstructor(cons);
-            }
-            for(String var:SymbolTable.varsForDelete) {
-                SymbolTable.removeVar(var);
-            } 
+            SymbolTable.removePrivate();
         }
         return valid;
     }

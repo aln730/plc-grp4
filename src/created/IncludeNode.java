@@ -43,9 +43,12 @@ public class IncludeNode implements JotlinTree {
         boolean valid = (id != null && (id.getTokenType() == TokenType.Id)) || ((id.getTokenType() == TokenType.Keyword) && !id.getToken().isEmpty());
         if(!valid) {return false;}
         if(SymbolTable.pass == 2 && valid) { 
+            SymbolTable.addInclude(id.getToken());
             String filePath = SymbolTable.getFilePath(id.getToken());
+            String currClass = SymbolTable.getCurrClass();
             if(filePath == null) {return false;}
             JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(filePath));
+            SymbolTable.setCurrClass(currClass);
             try {
                 return tree.validate();
             } catch (Exception e) {
@@ -60,6 +63,7 @@ public class IncludeNode implements JotlinTree {
         String filePath = SymbolTable.getFilePath(id != null? id.getToken():null);
         if(filePath != null) {
             filePath = filePath.replace("/",".");
+            filePath = filePath.replace(".jott","");
         }
         else {
             filePath = "";

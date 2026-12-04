@@ -48,7 +48,7 @@ public class FParamNode implements JotlinTree{
             if (!id.validate() || !keyword.validate()) {
                 return false;
             }
-            SymbolTable.declare(id.getId(), keyword.getValue());
+            SymbolTable.declare(id.getId(), keyword.getValue(),null);
             return true;            
         }            
     }

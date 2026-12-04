@@ -70,13 +70,16 @@ public class ClassDefNode implements JotlinTree {
         return new ClassDefNode(moduleName, subclassName, oneLine, nl, classBody);
     }
 
+    public String getClassName() {return moduleName != null? moduleName.getToken():null;}
+
     @Override
     public boolean validate() throws Exception {
-        boolean valid = classBody != null && classBody.validate() && moduleName != null && !moduleName.getToken().isEmpty() 
+        String c = moduleName != null ? moduleName.getToken():null;
+        if(c == null) {return false;}
+        // SymbolTable.setCurrClass(c);
+        if(SymbolTable.pass == 1) SymbolTable.addPath(moduleName.getToken(),SymbolTable.filePath);
+        boolean valid = classBody != null && classBody.validate() && !moduleName.getToken().isEmpty() 
         && subclassName != null && !subclassName.getToken().isEmpty();
-        // if(SymbolTable.pass == 1) {
-        //     SymbolTable.addPath(moduleName.getToken(),SymbolTable.filePath);
-        // }
         if(valid) {
             SymbolTable.setCurrParent(subclassName.getToken());
             if(!SymbolTable.getParent().equals("Object") && SymbolTable.pass == 2) {
@@ -89,9 +92,6 @@ public class ClassDefNode implements JotlinTree {
                     System.out.println(e.getMessage());
                 }
             }
-            String c = moduleName != null ? moduleName.getToken():null;
-            SymbolTable.setCurrClass(c);
-            if(SymbolTable.pass == 1) SymbolTable.addPath(moduleName.getToken(),SymbolTable.filePath);
         }
         return valid;
     }
