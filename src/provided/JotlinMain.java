@@ -13,8 +13,8 @@ public class JotlinMain {
     public static void main(String[] args) {
         SymbolTable.pass = 1;
         HashMap<String,JotlinTree> trees = new HashMap<>();
+        SymbolTable.reset();
         for(String arg:args) {
-            SymbolTable.reset();
             SymbolTable.filePath = arg;
             JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(arg));
             trees.put(arg,tree);
