@@ -76,8 +76,6 @@ public class ClassDefNode implements JotlinTree {
     public boolean validate() throws Exception {
         String c = moduleName != null ? moduleName.getToken():null;
         if(c == null) {return false;}
-        // SymbolTable.setCurrClass(c);
-        if(SymbolTable.pass == 1) SymbolTable.addPath(moduleName.getToken(),SymbolTable.filePath);
         boolean valid = classBody != null && classBody.validate() && !moduleName.getToken().isEmpty() 
         && subclassName != null && !subclassName.getToken().isEmpty();
         if(valid) {

@@ -29,7 +29,7 @@ public class SymbolTable {
 
         private String className;
         private final HashMap<String, FunctionInfo> functions;
-        private final LinkedHashSet<String> includedClasses;
+        private final ArrayList<String> includedClasses;
         private final HashMap<ArrayList<String>,String> constructors;
         private final ArrayList<HashMap<String, String>> scopes;
 
@@ -37,7 +37,7 @@ public class SymbolTable {
         public ClassInfo(String className) {
             this.className = className;
             functions = new HashMap<>();
-            includedClasses = new LinkedHashSet<>();
+            includedClasses = new ArrayList<>();
             includedClasses.add(className);
             constructors = new HashMap<>();
             scopes = new ArrayList<>();
@@ -145,10 +145,10 @@ public class SymbolTable {
             FunctionInfo info = functions.get(name);
             if(info != null) {return info;}
             info = classes.get(currParent) != null? classes.get(currParent).getFunctionName(name):null;
-            if(info != null && info.access != null && info.access.equals("Shared") || 
-                info != null && info.access != null && info.access.equals("Open")) {return info;}
+            if(info != null && info.access != null && !info.access.equals("Closed")) {return info;}
             for(String c:includedClasses) {
                 info = classes.get(c).getFunctionName(name);
+                                System.out.println(info);
                 if(info != null && info.access.equals("Open")){
                     return info;
                 }
