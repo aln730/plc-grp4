@@ -46,7 +46,7 @@ public class ClassNode implements JotlinTree {
                 SymbolTable.removeFunction(func);
             }
             for(String cons:SymbolTable.constsForDelete) {
-                SymbolTable.removeFunction(cons);
+                SymbolTable.removeConstructor(cons);
             }
             for(String var:SymbolTable.varsForDelete) {
                 SymbolTable.removeVar(var);

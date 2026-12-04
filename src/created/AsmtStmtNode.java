@@ -1,7 +1,6 @@
 package created;
 
 import java.util.ArrayList;
-import java.util.Collection;
 
 import provided.*;
 
@@ -64,8 +63,8 @@ public class AsmtStmtNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        boolean valid = tabs != null && id != null && expr != null && tabs.validate() && id.validate() && expr.validate() || 
-                tabs != null & id != null && className != null && params != null && tabs.validate() && id.validate() && className.validate() && params.validate();
+        boolean valid = (tabs != null && id != null && expr != null && tabs.validate() && id.validate() && expr.validate()) || 
+                (tabs != null & id != null && className != null && params != null && tabs.validate() && id.validate() && className.validate() && params.validate());
         if(SymbolTable.pass == 2 && valid) {
             String varType = id.getType();
             if (expr != null) {
@@ -105,7 +104,7 @@ public class AsmtStmtNode implements JotlinTree {
         if (!created.equals(SymbolTable.getCurrClass())) {
             return true;
         }
-        Collection<ArrayList<String>> constructors = SymbolTable.getConstructors();
+        ArrayList<ArrayList<String>> constructors = SymbolTable.getConstructors();
         if (constructors.isEmpty()) {
             return given.isEmpty();
         }

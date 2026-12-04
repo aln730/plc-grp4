@@ -42,16 +42,14 @@ public class IncludeNode implements JotlinTree {
     public boolean validate() throws Exception {
         boolean valid = (id != null && (id.getTokenType() == TokenType.Id)) || ((id.getTokenType() == TokenType.Keyword) && !id.getToken().isEmpty());
         if(!valid) {return false;}
-        if(SymbolTable.pass == 2) { 
-            if(valid) {
-                String filePath = SymbolTable.getFilePath(id.getToken());
-                if(filePath == null) {return false;}
-                JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(filePath));
-                try {
-                    return tree.validate();
-                } catch (Exception e) {
-                    System.out.println(e.getMessage());
-                }
+        if(SymbolTable.pass == 2 && valid) { 
+            String filePath = SymbolTable.getFilePath(id.getToken());
+            if(filePath == null) {return false;}
+            JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(filePath));
+            try {
+                return tree.validate();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
         }
         return valid;
@@ -66,7 +64,7 @@ public class IncludeNode implements JotlinTree {
         else {
             filePath = "";
         }
-        return "import " +  filePath + "asdasd;" + nl.convertToJava();
+        return "import " +  filePath + nl.convertToJava();
     }
 
     @Override

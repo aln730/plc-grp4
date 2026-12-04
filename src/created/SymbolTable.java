@@ -1,10 +1,7 @@
 
 package created;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Collection;
+import java.util.*;
 
 
 public class SymbolTable {
@@ -34,9 +31,9 @@ public class SymbolTable {
     private static String currParent = "Object";
 
     private static final HashMap<String, FunctionInfo> functions = new HashMap<>();
-    private static final HashMap<String,String> parsedClasses = new HashMap<>();
+    public static final HashMap<String,String> parsedClasses = new HashMap<>();
     private static final HashSet<String> includedClasses = new HashSet<>();
-    private static final HashMap<String,ArrayList<String>> constructors = new HashMap<>();
+    private static final LinkedHashMap<String,ArrayList<String>> constructors = new LinkedHashMap<>();
 
     public static void reset() {
         scopes.clear();
@@ -103,9 +100,9 @@ public class SymbolTable {
 
     public static void setCurrClass(String c) {
         currClass = c;
-        if(pass == 1) {
-            parsedClasses.put(c,filePath);
-        }
+        // if(pass == 1) {
+        //     addPath(c,filePath);
+        // }
     }
 
 
@@ -157,14 +154,18 @@ public class SymbolTable {
         }
     }
 
-    public static void addConstructor(String name, ArrayList<String> types) {
+    public static void addConstructor(String name,ArrayList<String> types) {
         constructors.put(name,types);
     }
-    public static void removeContructor(String name) {
+    public static void removeConstructor(String name) {
         constructors.remove(name);
     }
 
-    public static Collection<ArrayList<String>> getConstructors() {
-        return constructors.values();
+    public static ArrayList<ArrayList<String>> getConstructors() {
+        ArrayList<ArrayList<String>> types = new ArrayList<>();
+        for(String cnst :constructors.sequencedKeySet()) {
+            types.add(constructors.get(cnst));
+        }
+        return types;
     }
 }
