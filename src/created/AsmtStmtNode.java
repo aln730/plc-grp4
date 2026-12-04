@@ -1,6 +1,8 @@
 package created;
 
 import java.util.ArrayList;
+import java.util.Collection;
+
 import provided.*;
 
 
@@ -62,27 +64,24 @@ public class AsmtStmtNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        if (!tabs.validate() || !id.validate()) {
-            return false;
-        }
-        String varType = id.getType();
-        if (expr != null) {
-            if (!expr.validate()) {
-                return false;
+        boolean valid = tabs != null && id != null && expr != null && tabs.validate() && id.validate() && expr.validate() || 
+                tabs != null & id != null && className != null && params != null && tabs.validate() && id.validate() && className.validate() && params.validate();
+        if(SymbolTable.pass == 2 && valid) {
+            String varType = id.getType();
+            if (expr != null) {
+                String exprType = expr.getReturnType();
+                return varType == null || varType.equals(exprType)
+                        || SymbolTable.canDeferTypeMismatch(varType, exprType);
             }
-            String exprType = expr.getReturnType();
-
-            return varType == null || varType.equals(exprType)
-                    || SymbolTable.canDeferTypeMismatch(varType, exprType);
+            String created = className.getValue();
+            if (varType != null && !varType.equals(created) || !SymbolTable.isKnownClass(varType)) {
+                return false;   // a class we know about is assigned a different class
+            }
+            return constructorMatches(created);          
         }
-        if (params != null && !params.validate()) {
-            return false;
+        else {
+            return valid;       
         }
-        String created = className.getValue();
-        if (varType != null && !varType.equals(created) && SymbolTable.isKnownClass(varType)) {
-            return false;   // a class we know about is assigned a different class
-        }
-        return constructorMatches(created);
     }
 
     private static boolean sameTypes(ArrayList<String> expected, ArrayList<String> given) {
@@ -106,7 +105,7 @@ public class AsmtStmtNode implements JotlinTree {
         if (!created.equals(SymbolTable.getCurrClass())) {
             return true;
         }
-        ArrayList<ArrayList<String>> constructors = SymbolTable.getConstructors();
+        Collection<ArrayList<String>> constructors = SymbolTable.getConstructors();
         if (constructors.isEmpty()) {
             return given.isEmpty();
         }
@@ -124,6 +123,9 @@ public class AsmtStmtNode implements JotlinTree {
             return tabs.convertToJava() + id.convertToJava() + " = " + expr.convertToJava() ;
         }
         String args = (params == null) ? "" : params.convertToJava();
+        if (className != null && className.getValue().equals("List")) {
+            return tabs.convertToJava() + id.convertToJava() + " = new " + "ArrayList" + "<>(" + args + ")";
+        }
         return tabs.convertToJava() + id.convertToJava() + " = new " + className.convertToJava() + "(" + args + ")";
     }
 

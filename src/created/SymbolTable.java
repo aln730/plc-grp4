@@ -4,8 +4,12 @@ package created;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Collection;
+
 
 public class SymbolTable {
+    public static Integer pass;
+    public static String filePath;
     private static final ArrayList<HashMap<String, String>> scopes = new ArrayList<>();
 
     public static class FunctionInfo {
@@ -17,21 +21,30 @@ public class SymbolTable {
             this.returnType = returnType;
         }
     }
+    public static ArrayList<String> varsForDelete = new ArrayList<>();
+    public static ArrayList<String> funcsForDelete = new ArrayList<>();
+    public static ArrayList<String> constsForDelete = new ArrayList<>();
+    public static final HashMap<String,String> sharedVars = new HashMap<>();
+    public static final HashMap<String,String> sharedFuncs = new HashMap<>();
+    public static final HashMap<String,String> sharedConsts = new HashMap<>();
 
-    private static final HashMap<String, FunctionInfo> functions = new HashMap<>();
+
     private static String currReturn;
     private static String currClass;
+    private static String currParent = "Object";
 
-    private static final HashSet<String> includes = new HashSet<>();
-    private static final ArrayList<ArrayList<String>> constructors = new ArrayList<>();
+    private static final HashMap<String, FunctionInfo> functions = new HashMap<>();
+    private static final HashMap<String,String> parsedClasses = new HashMap<>();
+    private static final HashSet<String> includedClasses = new HashSet<>();
+    private static final HashMap<String,ArrayList<String>> constructors = new HashMap<>();
 
     public static void reset() {
         scopes.clear();
-        functions.clear();
         currReturn = null;
         currClass = null;
-        includes.clear();
+        functions.clear();
         constructors.clear();
+        includedClasses.clear();
     }
 
     public static void pushScope() {
@@ -60,9 +73,20 @@ public class SymbolTable {
         }
         throw new IllegalStateException("Variable has not been declared: " + name);
     }
+    public static void removeVar(String name) {
+        for (int i = scopes.size() - 1; i >= 0; i--) {
+            if (scopes.get(i).containsKey(name)) {
+                 scopes.remove(i).get(name);
+            }
+        }
+        throw new IllegalStateException("Variable has not been declared: " + name);
+    }
 
     public static void addFunction(String name, FunctionInfo info) {
         functions.put(name, info);
+    }
+    public static void removeFunction(String name) {
+        functions.remove(name);
     }
 
     public static FunctionInfo getFunctionName(String name) {
@@ -79,6 +103,24 @@ public class SymbolTable {
 
     public static void setCurrClass(String c) {
         currClass = c;
+        if(pass == 1) {
+            parsedClasses.put(c,filePath);
+        }
+    }
+
+
+    public static void setCurrParent(String p) {
+        if(!p.equals("Object")) {
+            currParent = p;
+        }
+    }
+
+    public static String getParent() {
+        return currParent;
+    }
+
+    public static String getFilePath(String n) {
+        return parsedClasses.get(n);
     }
 
     public static String getCurrClass() {
@@ -86,11 +128,14 @@ public class SymbolTable {
     }
 
     public static void addInclude(String c) {
-        includes.add(c);
+        includedClasses.add(c);
+    }
+    public static void addPath(String c, String p) {
+        parsedClasses.put(c,p);
     }
 
     public static boolean isIncludedClass(String type) {
-        return type != null && includes.contains(type);
+        return type != null && includedClasses.contains(type);
     }
 
     public static boolean canDeferTypeMismatch(String type1, String type2) {
@@ -108,15 +153,18 @@ public class SymbolTable {
             case "List":
                 return true;
             default:
-                return type.equals(currClass) || includes.contains(type);
+                return type.equals(currClass) || includedClasses.contains(type);
         }
     }
 
-    public static void addConstructor(ArrayList<String> types) {
-        constructors.add(types);
+    public static void addConstructor(String name, ArrayList<String> types) {
+        constructors.put(name,types);
+    }
+    public static void removeContructor(String name) {
+        constructors.remove(name);
     }
 
-    public static ArrayList<ArrayList<String>> getConstructors() {
-        return constructors;
+    public static Collection<ArrayList<String>> getConstructors() {
+        return constructors.values();
     }
 }

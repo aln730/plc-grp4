@@ -64,6 +64,9 @@ public class FuncDefNode implements JotlinTree{
 
     public void registerFunc() {
         SymbolTable.addFunction(id.getToken(), new SymbolTable.FunctionInfo(params.getTypes(), rtrn.getType()));
+        if(node.convertToJotlin().equals("Closed")) {
+            SymbolTable.funcsForDelete.add(id.getToken());
+        }
     }
 
     @Override

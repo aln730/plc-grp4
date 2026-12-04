@@ -31,7 +31,7 @@ public class StaticNode implements JotlinTree{
 
     @Override
     public String convertToJava() {
-        return " static ";
+        return keyword != null ? "static" : "";
     }
 
     @Override

@@ -28,7 +28,7 @@ public class ClassNode implements JotlinTree {
         }
         ClassDefNode classDef = ClassDefNode.parse(tokens);
         if (!tokens.isEmpty()) {
-            throw new IllegalArgumentException("Unexpected token after class definition: " + tokens.get(0));
+            throw new IllegalArgumentException("Unexpected token after class definition: " + tokens.get(0) + " " + tokens);
         }
         return new ClassNode(includes, classDef);
     }
@@ -39,14 +39,26 @@ public class ClassNode implements JotlinTree {
             if (include == null || !include.validate()) {
                 return false;
             }
-            SymbolTable.addInclude(include.getName());
         }
-        return classDef != null && classDef.validate();
+        boolean valid = classDef != null && classDef.validate();
+        if(valid) {
+            for(String func:SymbolTable.funcsForDelete) {
+                SymbolTable.removeFunction(func);
+            }
+            for(String cons:SymbolTable.constsForDelete) {
+                SymbolTable.removeFunction(cons);
+            }
+            for(String var:SymbolTable.varsForDelete) {
+                SymbolTable.removeVar(var);
+            } 
+        }
+        return valid;
     }
 
     @Override
     public String convertToJava() {
         StringBuilder result = new StringBuilder();
+        result.append("import java.util.*;\r\n");
         for (IncludeNode include : includes) {
             result.append(include.convertToJava()).append("\n");
         }

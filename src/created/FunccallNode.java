@@ -78,7 +78,7 @@ public class FunccallNode implements JotlinTree {
         if ("List".equals(qualifierType())) {
             return "count".equals(name.getMember()) ? "Integer" : null;
         }
-        if (isLocalCall()) {
+        if (isLocalCall() || SymbolTable.isKnownClass(qualifierType())) {
             SymbolTable.FunctionInfo info = SymbolTable.getFunctionName(name.getMember());
             return info == null ? null : info.returnType;
         }
@@ -86,7 +86,7 @@ public class FunccallNode implements JotlinTree {
     }
 
     public String evaluateValue() {
-        return null;
+        return null;   // other classes are virtual in phase 3
     }
 
     @Override
@@ -111,6 +111,9 @@ public class FunccallNode implements JotlinTree {
     }
     @Override
     public String convertToJava() {
+        if(name.getQualifier() != null && name.getQualifier().equals("Printer")) {
+            return "System.out.println(" + params.convertToJava() + ")";
+        }
         return name.convertToJava() + "(" + params.convertToJava() + ")";
     }
 

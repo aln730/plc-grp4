@@ -72,9 +72,25 @@ public class ClassDefNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        SymbolTable.setCurrClass(moduleName == null ? null : moduleName.getToken());
-        return classBody != null && classBody.validate() && moduleName != null && !moduleName.getToken().isEmpty() 
+        boolean valid = classBody != null && classBody.validate() && moduleName != null && !moduleName.getToken().isEmpty() 
         && subclassName != null && !subclassName.getToken().isEmpty();
+        if(valid) {
+            SymbolTable.setCurrParent(subclassName.getToken());
+            if(!SymbolTable.getParent().equals("Object") && SymbolTable.pass == 2) {
+                String filePath = SymbolTable.getFilePath(subclassName.getToken());
+                if(filePath == null) { return false;}
+                JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(filePath));
+                try {
+                    return tree.validate();
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            } 
+            SymbolTable.setCurrClass(moduleName == null ? null : moduleName.getToken());
+            // System.out.println("Pass is: " + SymbolTable.pass + " " + SymbolTable.filePath);
+
+        }
+        return valid;
     }
 
     @Override

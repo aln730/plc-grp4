@@ -33,7 +33,12 @@ public class FReturnNode implements JotlinTree{
 
     @Override
     public boolean validate() throws Exception {
-        return keyword == null || keyword.validate();
+        if(SymbolTable.pass == 2) {
+            return keyword == null ? true : SymbolTable.isKnownClass(keyword.getValue());
+        }
+        else {
+            return keyword == null || keyword.validate();
+        }
     }
 
     @Override

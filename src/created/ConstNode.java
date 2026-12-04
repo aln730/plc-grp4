@@ -54,7 +54,7 @@ public class ConstNode implements JotlinTree{
         // if (modifier.isEmpty()) {
         //     result.setLength(0);
         // }
-        result.append("static final ");
+        // result.append("static final ");
         result.append(keyword.convertToJava());
         result.append("(");
         result.append(params.convertToJava());
@@ -81,6 +81,10 @@ public class ConstNode implements JotlinTree{
     }
 
     public void registerConst() {
-        SymbolTable.addConstructor(params.getTypes());
+        SymbolTable.addConstructor(keyword.getValue(),params.getTypes());
+        if(node.convertToJotlin().equals("Closed") ||
+            node.convertToJotlin().equals("Shared") && SymbolTable.getParent().equals("Object")) {
+            SymbolTable.constsForDelete.add(keyword.getValue());
+        }
     }
 }

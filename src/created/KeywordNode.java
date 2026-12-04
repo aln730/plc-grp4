@@ -54,6 +54,8 @@ public class KeywordNode implements JotlinTree {
             case "Double":  return "double";
             case "Bool":
             case "Boolean": return "boolean";
+            case "List": return "ArrayList";
+            case "Self": return "this";
             default:        return token.getToken();
         }
     }

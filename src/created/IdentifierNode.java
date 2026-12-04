@@ -80,15 +80,23 @@ public class IdentifierNode implements JotlinTree{
 
     @Override
     public boolean validate() throws Exception {
-        if (token2 == null || token2.getToken().isEmpty()) {
-            return false;
+        if(SymbolTable.pass == 2) {
+            if(token1 != null){
+                String type = token1.getToken();
+                String var = token2.getToken();
+                return SymbolTable.isKnownClass(type) && SymbolTable.typeOf(var).equals(type);
+            }
+            return true;
         }
-
-        if (token1 == null) {
-            SymbolTable.typeOf(token2.getToken());
+        else {
+            if (token2 == null || token2.getToken().isEmpty()) {
+                return false;
+            }
+            if (token1 == null) {
+                SymbolTable.typeOf(token2.getToken());
+            }
+            return token1 == null || !token1.getToken().isEmpty();
         }
-
-        return token1 == null || !token1.getToken().isEmpty();
     }
 
 	@Override
@@ -96,7 +104,30 @@ public class IdentifierNode implements JotlinTree{
         if (token1 == null) {
             return token2.getToken();
         }
-        return pre() + token1.getToken() + "." + token2.getToken();
+        String javaMethod = "";
+        String body = token1.getToken();
+        if(body.equals("Self")) {
+            body = "this";
+        }
+        if(token2 != null) {
+            switch(token2.getToken()){
+                case("first"):
+                    javaMethod = "getFirst";
+                    break;
+                case("last"):
+                    javaMethod = "getLast";
+                    break;
+                case("pop"):
+                    javaMethod = "getFirst";
+                    break;
+                case("count"):
+                    javaMethod = "size";
+                    break;
+                    default:
+                    javaMethod = token2.getToken();
+            }   
+        }
+        return pre() + body + "." + javaMethod;
     }
 
     @Override

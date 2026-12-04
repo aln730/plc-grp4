@@ -40,12 +40,33 @@ public class IncludeNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        return id != null && (id.getTokenType() == TokenType.Id || id.getTokenType() == TokenType.Keyword) && !id.getToken().isEmpty();
+        boolean valid = (id != null && (id.getTokenType() == TokenType.Id)) || ((id.getTokenType() == TokenType.Keyword) && !id.getToken().isEmpty());
+        if(!valid) {return false;}
+        if(SymbolTable.pass == 2) { 
+            if(valid) {
+                String filePath = SymbolTable.getFilePath(id.getToken());
+                if(filePath == null) {return false;}
+                JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(filePath));
+                try {
+                    return tree.validate();
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            }
+        }
+        return valid;
     }
 
     @Override
     public String convertToJava() {
-        return "import " +  (id != null ?  id.getToken():"") + ";" + nl.convertToJava();
+        String filePath = SymbolTable.getFilePath(id != null? id.getToken():null);
+        if(filePath != null) {
+            filePath = filePath.replace("/",".");
+        }
+        else {
+            filePath = "";
+        }
+        return "import " +  filePath + "asdasd;" + nl.convertToJava();
     }
 
     @Override

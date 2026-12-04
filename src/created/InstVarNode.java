@@ -52,11 +52,19 @@ public class InstVarNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        if (!amod.validate() || !type.validate() || !id.validate() || !nl.validate()) {
-            return false;
+        if(SymbolTable.pass == 2) {
+            if(amod.convertToJotlin().equals("Closed")) {
+                SymbolTable.varsForDelete.add(id.getId());
+            }
+            return SymbolTable.isKnownClass(type.getValue());
         }
-        SymbolTable.declare(id.getId(), type.getValue());
-        return true;
+        else {
+            if (!amod.validate() || !type.validate() || !id.validate() || !nl.validate()) {
+                return false;
+            }
+            SymbolTable.declare(id.getId(), type.getValue());
+            return true;        
+        }
     }
 
     @Override
