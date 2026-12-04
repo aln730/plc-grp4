@@ -44,7 +44,7 @@ public class SymbolTable {
         }
         public void clearClass() {
             functions.clear();
-            constructors.clear();
+            // constructors.clear();
             includedClasses.clear();
             scopes.clear();
         }
@@ -218,7 +218,7 @@ public class SymbolTable {
 
     public static void setCurrClass(String c) {
         currClass = c;
-        classes.put(currClass,new ClassInfo(currClass));
+        classes.putIfAbsent(currClass,new ClassInfo(currClass));
     }
 
 
