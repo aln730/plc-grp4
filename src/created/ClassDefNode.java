@@ -72,6 +72,7 @@ public class ClassDefNode implements JotlinTree {
 
     public String getClassName() {return moduleName != null? moduleName.getToken():null;}
 
+    public String getParentClass() {return subclassName != null? subclassName.getToken():null;}
     @Override
     public boolean validate() throws Exception {
         String c = moduleName != null ? moduleName.getToken():null;
@@ -79,8 +80,9 @@ public class ClassDefNode implements JotlinTree {
         boolean valid = classBody != null && classBody.validate() && !moduleName.getToken().isEmpty() 
         && subclassName != null && !subclassName.getToken().isEmpty();
         if(valid) {
-            SymbolTable.setCurrParent(subclassName.getToken());
             if(!SymbolTable.getParent().equals("Object") && SymbolTable.pass == 2) {
+                String parent = SymbolTable.getParent();
+                String curr = SymbolTable.getCurrClass();
                 String path = SymbolTable.getFilePath(subclassName.getToken());
                 if(path == null) { return false;}
                 JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(path));
@@ -89,6 +91,8 @@ public class ClassDefNode implements JotlinTree {
                 } catch (Exception e) {
                     System.out.println(e.getMessage());
                 }
+                SymbolTable.setCurrClass(curr);
+                SymbolTable.setCurrParent(parent);
             }
         }
         return valid;

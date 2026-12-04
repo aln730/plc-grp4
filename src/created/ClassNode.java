@@ -38,6 +38,9 @@ public class ClassNode implements JotlinTree {
         String className = classDef.getClassName();
         if(className == null) {return false;}
         SymbolTable.setCurrClass(className);
+        String parentName = classDef.getParentClass();
+        if(parentName == null) {return false;}
+        SymbolTable.setCurrParent(parentName);
         if(SymbolTable.pass == 1) SymbolTable.addPath(className,SymbolTable.filePath);
 
         for (IncludeNode include : includes) {

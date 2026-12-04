@@ -28,9 +28,9 @@ public class SymbolTable {
 
 
         private String className;
-        private final HashMap<String, FunctionInfo> functions;
+        public final HashMap<String, FunctionInfo> functions;
         private final ArrayList<String> includedClasses;
-        private final HashMap<ArrayList<String>,String> constructors;
+        public final HashMap<ArrayList<String>,String> constructors;
         private final ArrayList<HashMap<String, String>> scopes;
 
 
@@ -131,7 +131,7 @@ public class SymbolTable {
         }
         public ArrayList<ArrayList<String>> getConstructors() {
             ArrayList<ArrayList<String>> types = new ArrayList<>();
-            for(ArrayList<String> params:constructors.keySet()) {
+            for(ArrayList<String> params:this.constructors.keySet()) {
                 types.add(params);
             }
             return types;
@@ -223,9 +223,7 @@ public class SymbolTable {
 
 
     public static void setCurrParent(String p) {
-        if(!p.equals("Object")) {
-            currParent = p;
-        }
+        currParent = p;
     }
 
     public static String getParent() {
@@ -271,13 +269,13 @@ public class SymbolTable {
         }
     }
 
-    public static void addConstructor(String name,ArrayList<String> types) {
-        classes.get(currClass).addConstructor(types,name);
+    public static void addConstructor(String access,ArrayList<String> types) {
+        classes.get(currClass).addConstructor(types,access);
 
     }
 
-    public static ArrayList<ArrayList<String>> getConstructors() {
-        return classes.get(currClass).getConstructors();
+    public static ArrayList<ArrayList<String>> getConstructors(String c) {
+        return classes.get(c).getConstructors();
     }
 
     public static void removePrivate() {

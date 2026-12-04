@@ -48,9 +48,11 @@ public class IncludeNode implements JotlinTree {
             SymbolTable.addInclude(id.getToken());
             String filePath = SymbolTable.getFilePath(id.getToken());
             String currClass = SymbolTable.getCurrClass();
+            String currParent = SymbolTable.getParent();
             if(filePath == null) {return false;}
             JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(filePath));
             SymbolTable.setCurrClass(currClass);
+            SymbolTable.setCurrParent(currParent);
             try {
                 return tree.validate();
             } catch (Exception e) {

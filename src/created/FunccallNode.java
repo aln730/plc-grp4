@@ -78,7 +78,10 @@ public class FunccallNode implements JotlinTree {
         if ("List".equals(qualifierType())) {
             return "count".equals(name.getMember()) ? "Integer" : null;
         }
-        if (isLocalCall() || (SymbolTable.isKnownClass(qualifierType())) && SymbolTable.pass == 2) {
+        if(SymbolTable.isKnownClass(name.getMember())) {
+            return name.getMember();
+        }
+        if (isLocalCall() || (SymbolTable.isKnownClass(qualifierType()) && SymbolTable.pass == 2)) {
             SymbolTable.FunctionInfo info = SymbolTable.getFunctionName(name.getMember());
             return info == null ? null : info.returnType;
         }

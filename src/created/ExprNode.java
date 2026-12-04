@@ -110,7 +110,7 @@ public class ExprNode implements JotlinTree{
             return node1.validate();
         }
         boolean valid = node1.validate() && op.validate() && node2.validate();          
-        if(SymbolTable.pass != 1) {
+        if(SymbolTable.pass == 2 && valid) {
             OperandNode op1 = (OperandNode) node1;
             OperandNode op2 = (OperandNode) node2;
             String type1 = op1.evaluateType();
@@ -119,9 +119,7 @@ public class ExprNode implements JotlinTree{
             if (type1 == null || type2 == null) {
                 return false;
             }
-
-            if (!type1.equals(type2) && SymbolTable.pass == 2) {
-                
+            if (!type1.equals(type2)) {   
                 if (!(op instanceof RelOpNode &&
                         SymbolTable.canDeferTypeMismatch(type1, type2))) {
                     return false;
@@ -132,17 +130,17 @@ public class ExprNode implements JotlinTree{
                     (!type1.equals("Integer") && !type1.equals("Double"))) {
                 return false;
             }
-            if (op instanceof MathOpNode && ((MathOpNode) op).getToken().equals("/")) {
-                String val = op2.evaluateValue();
+            // if (op instanceof MathOpNode && ((MathOpNode) op).getToken().equals("/")) {
+            //     String val = op2.evaluateValue();
 
-                if (val != null) {
-                    try {
-                        if (Double.parseDouble(val) == 0.0) {
-                            return false;
-                        }
-                    } catch (NumberFormatException ignored) {}
-                }
-            }
+            //     if (val != null) {
+            //         try {
+            //             if (Double.parseDouble(val) == 0.0) {
+            //                 return false;
+            //             }
+            //         } catch (NumberFormatException ignored) {}
+            //     }
+            // }
             return true;            
         }
         return valid;

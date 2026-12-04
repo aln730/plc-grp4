@@ -81,7 +81,10 @@ public class IdentifierNode implements JotlinTree{
     @Override
     public boolean validate() throws Exception {
         if(SymbolTable.pass == 2) {
-            if(token1 != null){
+            if (token1 == null) {
+                SymbolTable.typeOf(token2.getToken());
+            }
+            else{
                 String type = token1.getToken();
                 String var = token2.getToken();
                 return SymbolTable.isKnownClass(type) && SymbolTable.typeOf(var).equals(type);
@@ -92,10 +95,7 @@ public class IdentifierNode implements JotlinTree{
             if (token2 == null || token2.getToken().isEmpty()) {
                 return false;
             }
-            if (token1 == null) {
-                SymbolTable.typeOf(token2.getToken());
-            }
-            return token1 == null || !token1.getToken().isEmpty();
+            return true;
         }
     }
 
