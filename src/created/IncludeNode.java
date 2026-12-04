@@ -60,15 +60,16 @@ public class IncludeNode implements JotlinTree {
 
     @Override
     public String convertToJava() {
-        String filePath = SymbolTable.getFilePath(id != null? id.getToken():null);
-        if(filePath != null) {
-            filePath = filePath.replace("/",".");
-            filePath = filePath.replace(".jott","");
+        String fileName = SymbolTable.getFilePath(id != null? id.getToken():null);
+        if(fileName != null) {
+            String[] parts = fileName.split("/");
+            fileName = parts[parts.length - 1];
+            fileName = fileName.replace(".jott", "");
         }
         else {
-            filePath = "";
+            fileName = "";
         }
-        return "import " +  filePath + nl.convertToJava();
+        return "import " +  fileName + nl.convertToJava();
     }
 
     @Override
