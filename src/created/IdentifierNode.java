@@ -85,10 +85,16 @@ public class IdentifierNode implements JotlinTree{
                 if (SymbolTable.typeOf(token2.getToken()) != null) {return true;}
                 return false;
             }
-            else{
+            else {
                 String type = token1.getToken();
                 String var = token2.getToken();
-                return SymbolTable.isKnownClass(type) && SymbolTable.typeOf(var).equals(type);
+                String varType = SymbolTable.typeOf(var);
+
+                if (type.equals("Self") || type.equals(SymbolTable.getCurrClass())) {
+                    return varType != null;
+                }
+
+                return SymbolTable.isKnownClass(type) && type.equals(varType);
             }
         }
         else {

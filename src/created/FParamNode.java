@@ -42,7 +42,11 @@ public class FParamNode implements JotlinTree{
     @Override
     public boolean validate() throws Exception {
         if(SymbolTable.pass == 2) { 
-            return SymbolTable.isKnownClass(keyword.getValue());
+          if (!SymbolTable.isKnownClass(keyword.getValue())) {
+            return false;
+          }
+          SymbolTable.declare(id.getId(), keyword.getValue(), null);
+          return true;
         }
         else {
             if (!id.validate() || !keyword.validate()) {

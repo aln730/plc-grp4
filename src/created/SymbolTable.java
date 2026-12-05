@@ -46,6 +46,7 @@ public class SymbolTable {
             functions.clear();
             // constructors.clear();
             includedClasses.clear();
+            includedClasses.add(className);
             scopes.clear();
         }
         public void delPrivs() {
@@ -57,9 +58,6 @@ public class SymbolTable {
                     constructors.remove(params);
                 }
             }
-            for(String var:varsForDelete) {
-                removeVar(var);
-            } 
         }
         public void delShared() {
             for(String func:functions.keySet()) {
@@ -104,6 +102,9 @@ public class SymbolTable {
             type = classes.get(currParent) != null? classes.get(currParent).typeOf(name):null;
             if(type != null && sharedVars.contains(name)) {return type;}
             for(String c:includedClasses) {
+                if (c.equals(className)) {
+                  continue;
+                }
                 type = classes.get(c).typeOf(name);
                 if(type != null   && !sharedVars.contains(name)){
                     return type;

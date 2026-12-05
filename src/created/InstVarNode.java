@@ -53,7 +53,11 @@ public class InstVarNode implements JotlinTree {
     @Override
     public boolean validate() throws Exception {
         if(SymbolTable.pass == 2) {
-            return SymbolTable.isKnownClass(type.getValue());
+          if (!SymbolTable.isKnownClass(type.getValue())) {
+            return false;
+        }
+        SymbolTable.declare(id.getId(), type.getValue(), amod.convertToJotlin());
+        return true;
         }
         else {
             if (!amod.validate() || !type.validate() || !id.validate() || !nl.validate()) {

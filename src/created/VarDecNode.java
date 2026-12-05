@@ -41,7 +41,11 @@ public class VarDecNode implements JotlinTree {
     @Override
     public boolean validate() throws Exception {
         if(SymbolTable.pass == 2) {
-            return SymbolTable.isKnownClass(type.getValue());            
+          if (!SymbolTable.isKnownClass(type.getValue())) {
+            return false;
+        }
+        SymbolTable.declare(id.getId(), type.getValue(), null);
+        return true;
         }
         else {
             if (!type.validate() || !id.validate() || !tabs.validate() || !newLine.validate()) {
