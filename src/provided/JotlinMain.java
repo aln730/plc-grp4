@@ -18,7 +18,6 @@ public class JotlinMain {
             SymbolTable.filePath = arg;
             JotlinTree tree = JotlinParser.parse(JotlinTokenizer.tokenize(arg));
             trees.put(arg,tree);
-            System.out.println(SymbolTable.filePath);
             JotlinAnalyzer.analyze(tree);
         }
         SymbolTable.pass = 2;
@@ -41,9 +40,6 @@ public class JotlinMain {
             } catch (IOException e){
                 System.out.print("Error with creating java file");
             }
-        }
-        for(String c: SymbolTable.classes.keySet()) {
-            System.out.println(SymbolTable.classes.get(c).constructors);
         }
     }
 }

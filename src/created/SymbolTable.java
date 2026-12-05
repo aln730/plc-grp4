@@ -44,7 +44,9 @@ public class SymbolTable {
         }
         public void clearClass() {
             functions.clear();
-            // constructors.clear();
+            constructors.clear();
+            sharedVars.clear();
+            varsForDelete.clear();
             includedClasses.clear();
             includedClasses.add(className);
             scopes.clear();
@@ -58,6 +60,10 @@ public class SymbolTable {
                     constructors.remove(params);
                 }
             }
+            for(String var:varsForDelete) {
+                removeVar(var);
+            }
+            varsForDelete.clear();
         }
         public void delShared() {
             for(String func:functions.keySet()) {
@@ -70,7 +76,8 @@ public class SymbolTable {
             }
             for(String var:sharedVars) {
                 removeVar(var);
-            } 
+            }
+            sharedVars.clear();
         }
 
         public void pushScope() {
@@ -129,12 +136,16 @@ public class SymbolTable {
         }
 
         public void removeVar(String name) {
+            boolean removed = false;
             for (int i = scopes.size() - 1; i >= 0; i--) {
                 if (scopes.get(i).containsKey(name)) {
                     scopes.remove(i).get(name);
+                    removed = true;
                 }
             }
-            throw new IllegalStateException("Variable has not been declared: " + name);
+            if(!removed) {
+                throw new IllegalStateException("Variable has not been declared: " + name);
+            }
         }
         public void addSharedVar(String var) {
             sharedVars.add(var);
@@ -221,7 +232,6 @@ public class SymbolTable {
     public static String typeOf(String name) {
         return classes.get(currClass).typeOf(name);
     }
-
 
 
     public static void addFunction(String name, FunctionInfo info) {
