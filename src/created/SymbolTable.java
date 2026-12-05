@@ -148,7 +148,6 @@ public class SymbolTable {
             if(info != null && info.access != null && !info.access.equals("Closed")) {return info;}
             for(String c:includedClasses) {
                 info = classes.get(c).getFunctionName(name);
-                                System.out.println(info);
                 if(info != null && info.access.equals("Open")){
                     return info;
                 }
