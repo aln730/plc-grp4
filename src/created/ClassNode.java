@@ -35,24 +35,29 @@ public class ClassNode implements JotlinTree {
 
     @Override
     public boolean validate() throws Exception {
-        String className = classDef.getClassName();
-        if(className == null) {return false;}
-        SymbolTable.setCurrClass(className);
-        String parentName = classDef.getParentClass();
-        if(parentName == null) {return false;}
-        SymbolTable.setCurrParent(parentName);
-        if(SymbolTable.pass == 1) SymbolTable.addPath(className,SymbolTable.filePath);
+        boolean valid = false;
+        try {
+            String className = classDef.getClassName();
+            if(className == null) {return false;}
+            SymbolTable.setCurrClass(className);
+            String parentName = classDef.getParentClass();
+            if(parentName == null) {return false;}
+            SymbolTable.setCurrParent(parentName);
+            if(SymbolTable.pass == 1) SymbolTable.addPath(className,SymbolTable.filePath);
 
-        for (IncludeNode include : includes) {
-            if (include == null || !include.validate()) {
-                return false;
+            for (IncludeNode include : includes) {
+                if (include == null || !include.validate()) {
+                    return false;
+                }
+            }
+            valid = classDef != null && classDef.validate();
+            return valid;
+        }
+        finally {
+            if(valid) {
+                SymbolTable.removePrivate();
             }
         }
-        boolean valid = classDef != null && classDef.validate();
-        if(valid) {
-            SymbolTable.removePrivate();
-        }
-        return valid;
     }
 
     @Override

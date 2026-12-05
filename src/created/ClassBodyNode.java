@@ -136,7 +136,7 @@ public class ClassBodyNode implements JotlinTree {
             }
         }
         } finally {
-            SymbolTable.popScope();       
+            // SymbolTable.popScope();       
         }
         return true;
     }
