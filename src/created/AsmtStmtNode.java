@@ -64,7 +64,7 @@ public class AsmtStmtNode implements JotlinTree {
     @Override
     public boolean validate() throws Exception {
         boolean valid = (tabs != null && id != null && expr != null && tabs.validate() && id.validate() && expr.validate()) || 
-                (tabs != null & id != null && className != null && params != null && tabs.validate() && id.validate() && className.validate() && params.validate());
+                (tabs != null & id != null && className != null && tabs.validate() && id.validate() && className.validate() );
         if(SymbolTable.pass == 2 && valid) {
             String varType = id.getType();
             if (expr != null) {
