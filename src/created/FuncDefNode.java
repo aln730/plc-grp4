@@ -75,6 +75,7 @@ public class FuncDefNode implements JotlinTree{
             return false;
         }
         SymbolTable.pushScope();
+        boolean valid = false;
         try {
             SymbolTable.setCurrReturn(rtrn.getType());
             if (!params.validate()) {
@@ -87,12 +88,14 @@ public class FuncDefNode implements JotlinTree{
             if (rtrn.getType() != null && !body.isReturnable()) {
                 return false;
             }
-            boolean valid = body.validate();
+            valid = body.validate();
             System.out.println(id.getToken() + " body valid: " + valid);
             return valid;
         } finally {
-            SymbolTable.setCurrReturn(null);
-            SymbolTable.popScope();
+            if(valid) {
+                SymbolTable.setCurrReturn(null);
+                SymbolTable.popScope();
+            }
         }
     }
 

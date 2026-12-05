@@ -99,19 +99,35 @@ public class SymbolTable {
                 }
             }
             if(type != null) {return type;}
-            type = classes.get(currParent) != null? classes.get(currParent).typeOf(name):null;
-            if(type != null && sharedVars.contains(name)) {return type;}
-            for(String c:includedClasses) {
-                if (c.equals(className)) {
-                  continue;
-                }
-                type = classes.get(c).typeOf(name);
-                if(type != null   && !sharedVars.contains(name)){
-                    return type;
+            throw new IllegalStateException("Type not found, variable has not been declared: " + name + "" + scopes);
+        }
+
+
+        public String getParentsType(String name) {
+            if(classes.get(currParent) != null) {
+                for (int i = classes.get(currParent).scopes.size() - 1; i >= 0; i--) {
+                    if (classes.get(currParent).scopes.get(i).containsKey(name)) {
+                        return classes.get(currParent).scopes.get(i).get(name);
+                    }
                 }
             }
-            throw new IllegalStateException("Variable has not been declared: " + name);
+            return null;
         }
+
+
+        public String getIncludedType(String name) {
+            for(String c:includedClasses) {
+                if(classes.get(c) != null) {
+                    for (int i = classes.get(c).scopes.size() - 1; i >= 0; i--) {
+                        if (classes.get(c).scopes.get(i).containsKey(name)) {
+                            return classes.get(c).scopes.get(i).get(name);
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
         public void removeVar(String name) {
             for (int i = scopes.size() - 1; i >= 0; i--) {
                 if (scopes.get(i).containsKey(name)) {
@@ -144,17 +160,25 @@ public class SymbolTable {
 
         public FunctionInfo getFunctionName(String name) {
             FunctionInfo info = functions.get(name);
-            if(info != null) {return info;}
-            info = classes.get(currParent) != null? classes.get(currParent).getFunctionName(name):null;
+            return info;
+        }
+
+
+        public FunctionInfo getParentsFunc(String name) {
+            FunctionInfo info = classes.get(currParent) != null? classes.get(currParent).functions.get(name):null;
             if(info != null && info.access != null && !info.access.equals("Closed")) {return info;}
+            return null;
+        }
+        public FunctionInfo getIncludedFunc(String name) {
             for(String c:includedClasses) {
-                info = classes.get(c).getFunctionName(name);
+                FunctionInfo info = classes.get(c).functions.get(name);
                 if(info != null && info.access.equals("Open")){
                     return info;
                 }
             }
             return null;
         }
+
 
         public void addInclude(String c) {
             includedClasses.add(c);

@@ -81,20 +81,29 @@ public class IdentifierNode implements JotlinTree{
     @Override
     public boolean validate() throws Exception {
         if(SymbolTable.pass == 2) {
-            if (token1 == null) {
-                if (SymbolTable.typeOf(token2.getToken()) != null) {return true;}
+            if (token1 == null || token1.getToken().equals("Self") || token1.getToken().equals(SymbolTable.getCurrClass())) {
+                try {
+                    if (SymbolTable.typeOf(token2.getToken()) != null) {return true;}
+                } catch(Exception e){}
+                try {
+                    if (SymbolTable.getFunctionName(token2.getToken()) != null) {return true;}
+                } catch(Exception e) {}
                 return false;
             }
-            else {
-                String type = token1.getToken();
+            else{
+                String cl = token1.getToken();
                 String var = token2.getToken();
-                String varType = SymbolTable.typeOf(var);
-
-                if (type.equals("Self") || type.equals(SymbolTable.getCurrClass())) {
-                    return varType != null;
+                if(SymbolTable.isIncludedClass(cl) || SymbolTable.isIncludedClass(SymbolTable.typeOf(token1.getToken()))){
+                    if(SymbolTable.classes.get(SymbolTable.getCurrClass()).getIncludedFunc(var) != null) {return true;}
+                    else if(SymbolTable.classes.get(SymbolTable.getCurrClass()).getIncludedType(var) != null) {return true;}
+                    return false;
                 }
-
-                return SymbolTable.isKnownClass(type) && type.equals(varType);
+                else if(SymbolTable.getParent().equals(cl) || SymbolTable.getParent().equals(SymbolTable.typeOf(token1.getToken()))){
+                    if(SymbolTable.classes.get(SymbolTable.getCurrClass()).getParentsFunc(var) != null) {return true;}
+                    else if(SymbolTable.classes.get(SymbolTable.getCurrClass()).getParentsType(var) != null) {return true;}
+                    return false;
+                }
+                return false;
             }
         }
         else {
