@@ -285,8 +285,16 @@ public class SymbolTable {
     }
 
     public static boolean canDeferTypeMismatch(String type1, String type2) {
-        return isIncludedClass(type1) || isIncludedClass(type2);
+    if (isBuiltin(type1) || isBuiltin(type2)) {
+        return false;
     }
+    return isIncludedClass(type1) || isIncludedClass(type2);
+    }
+
+    private static boolean isBuiltin(String type) {
+    return "Integer".equals(type) || "Double".equals(type) || "String".equals(type)
+            || "Bool".equals(type) || "Boolean".equals(type) || "List".equals(type);
+    } 
 
     public static boolean isKnownClass(String type) {
         if (type == null) return false;
